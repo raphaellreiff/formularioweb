@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Formulário do Aluno - UniAcademia</title>
+    
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: #f4f7f6;
+            line-height: 1.6;
+            margin: 0;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 20px auto;
+            padding: 30px;
+            background-color: #ffffff;
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+        }
+
+        h1 {
+            text-align: center;
+            color: #d90000; 
+            margin-bottom: 25px;
+        }
+
+        fieldset {
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            margin-bottom: 25px;
+            padding: 20px;
+        }
+
+        legend {
+            font-size: 1.25em;
+            font-weight: 600;
+            color: #333;
+            padding: 0 10px;
+            margin-left: 10px;
+        }
+
+        .form-group {
+            margin-bottom: 18px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 6px;
+            font-weight: 600;
+            color: #555;
+        }
+
+        input[type="text"],
+        input[type="email"],
+        input[type="tel"],
+        input[type="date"],
+        input[type="url"],
+        select,
+        textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            box-sizing: border-box;
+            font-size: 1em;
+            color: #333;
+        }
+        
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: #d90000;
+            box-shadow: 0 0 5px rgba(217, 0, 0, 0.3);
+        }
+
+        .form-row {
+            display: flex;
+            gap: 20px;
+        }
+        .form-row .form-group {
+            flex: 1; 
+        }
+
+        .radio-group label,
+        .checkbox-group label {
+            font-weight: 400; 
+            display: inline-block;
+            margin-right: 20px;
+            cursor: pointer;
+        }
+        
+        .radio-group input[type="radio"],
+        .checkbox-group input[type="checkbox"] {
+            margin-right: 8px;
+            cursor: pointer;
+            transform: scale(1.1);
+        }
+        
+        .radio-group, .checkbox-group {
+            padding-top: 5px;
+        }
+
+        .button-group {
+            text-align: center;
+            margin-top: 30px;
+        }
+
+        button {
+            padding: 12px 25px;
+            font-size: 1em;
+            font-weight: 600;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            margin: 0 10px;
+            transition: background-color 0.3s ease, transform 0.2s ease;
+        }
+
+        button[type="submit"] {
+            background-color: #d90000;
+            color: white;
+        }
+        button[type="submit"]:hover {
+            background-color: #b30000;
+            transform: translateY(-2px);
+        }
+
+        button[type="reset"] {
+            background-color: #777;
+            color: white;
+        }
+        button[type="reset"]:hover {
+            background-color: #555;
+            transform: translateY(-2px);
+        }
+        
+        @media (max-width: 600px) {
+            .form-row {
+                flex-direction: column;
+                gap: 0;
+            }
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>Conhecendo Nossos Alunos</h1>
+        <form action="#" method="post">
+
+            <fieldset>
+                <legend>1. Dados Pessoais</legend>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="nome">Nome:</label>
+                        <input type="text" id="nome" name="nome" placeholder="Digite seu nome" required maxlength="50">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="sobrenome">Sobrenome:</label>
+                        <input type="text" id="sobrenome" name="sobrenome" placeholder="Digite seu sobrenome" required maxlength="100">
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="data_nascimento">Data de Nascimento:</label>
+                        <input type="date" id="data_nascimento" name="data_nascimento" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="sexo">Sexo:</label>
+                        <div class="radio-group">
+                            <input type="radio" id="sexo_m" name="sexo" value="masculino" required>
+                            <label for="sexo_m">Masculino</label>
+                            
+                            <input type="radio" id="sexo_f" name="sexo" value="feminino">
+                            <label for="sexo_f">Feminino</label>
+                            
+                            <input type="radio" id="sexo_o" name="sexo" value="outro">
+                            <label for="sexo_o">Outro</label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="email">E-mail:</label>
+                        <input type="email" id="email" name="email" placeholder="seuemail@dominio.com" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="telefone">Telefone:</label>
+                        <input type="tel" id="telefone" name="telefone" placeholder="(XX) XXXXX-XXXX" required>
+                    </div>
+                </div>
+            </fieldset>
+
+            <fieldset>
+                <legend>2. Endereço</legend>
+                
+                <div class="form-row">
+                    <div class="form-group" style="flex: 3;"> <label for="rua">Rua:</label>
+                        <input type="text" id="rua" name="rua" placeholder="Ex: Av. Rio Branco" required>
+                    </div>
+                    <div class="form-group" style="flex: 1;"> <label for="numero">Número:</label>
+                        <input type="text" id="numero" name="numero" placeholder="Ex: 123" required maxlength="10">
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="bairro">Bairro:</label>
+                        <input type="text" id="bairro" name="bairro" placeholder="Ex: Centro" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="cidade">Cidade:</label>
+                        <input type="text" id="cidade" name="cidade" placeholder="Ex: Juiz de Fora" required>
+                    </div>
+                    
+                    <div class="form-group" style="flex: 0.5;"> <label for="estado">Estado:</label>
+                        <select id="estado" name="estado" required>
+                            <option value="" disabled selected>UF</option>
+                            <option value="AC">AC</option>
+                            <option value="AL">AL</option>
+                            <option value="AP">AP</option>
+                            <option value="AM">AM</option>
+                            <option value="BA">BA</option>
+                            <option value="CE">CE</option>
+                            <option value="DF">DF</option>
+                            <option value="ES">ES</option>
+                            <option value="GO">GO</option>
+                            <option value="MA">MA</option>
+                            <option value="MT">MT</option>
+                            <option value="MS">MS</option>
+                            <option value="MG">MG</option>
+                            <option value="PA">PA</option>
+                            <option value="PB">PB</option>
+                            <option value="PR">PR</option>
+                            <option value="PE">PE</option>
+                            <option value="PI">PI</option>
+                            <option value="RJ">RJ</option>
+                            <option value="RN">RN</option>
+                            <option value="RS">RS</option>
+                            <option value="RO">RO</option>
+                            <option value="RR">RR</option>
+                            <option value="SC">SC</option>
+                            <option value="SP">SP</option>
+                            <option value="SE">SE</option>
+                            <option value="TO">TO</option>
+                        </select>
+                    </div>
+                </div>
+            </fieldset>
+
+            <fieldset>
+                <legend>3. Preferências</legend>
+                <div class="form-group checkbox-group">
+                    <label>Selecione seus interesses:</label><br>
+                    
+                    <input type="checkbox" id="int_jogos" name="interesses" value="jogos">
+                    <label for="int_jogos">Jogos</label>
+                    
+                    <input type="checkbox" id="int_novela" name="interesses" value="novela">
+                    <label for="int_novela">Novela</label>
+                    
+                    <input type="checkbox" id="int_noticias" name="interesses" value="noticias">
+                    <label for="int_noticias">Notícias</label>
+                    
+                    <input type="checkbox" id="int_filmes" name="interesses" value="filmes">
+                    <label for="int_filmes">Filmes</label>
+                    
+                    <input type="checkbox" id="int_esportes" name="interesses" value="esportes">
+                    <label for="int_esportes">Esportes</label>
+                    
+                    <input type="checkbox" id="int_musica" name="interesses" value="musica">
+                    <label for="int_musica">Música</label>
+                </div>
+            </fieldset>
+
+            <fieldset>
+                <legend>4. Dados Acadêmicos</legend>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="curso">Curso:</label>
+                        <input type="text" id="curso" name="curso" placeholder="Ex: Sistemas de Informação" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Período:</label>
+                        <div class="radio-group">
+                            <input type="radio" id="periodo_m" name="periodo" value="manha" required>
+                            <label for="periodo_m">Manhã</label>
+                            
+                            <input type="radio" id="periodo_t" name="periodo" value="tarde">
+                            <label for="periodo_t">Tarde</label>
+                            
+                            <input type="radio" id="periodo_n" name="periodo" value="noite">
+                            <label for="periodo_n">Noite</label>
+                        </div>
+                    </div>
+                </div>
+            </fieldset>
+
+            <fieldset>
+                <legend>5. Informações Adicionais</legend>
+                
+                <div class="form-group">
+                    <label for="rede_social">Rede Social (mais utilizada):</label>
+                    <input type="url" id="rede_social" name="rede_social" placeholder="httpsS://www.linkedin.com/in/seu-perfil">
+                </div>
+                
+                <div class="form-group">
+                    <label for="opiniao">Sua opinião sobre o UniAcademia:</label>
+                    <textarea id="opiniao" name="opiniao" rows="5" placeholder="Deixe aqui sua opinião, crítica ou sugestão... (Opcional)" maxlength="500"></textarea>
+                </div>
+            </fieldset>
+            
+            <div class="button-group">
+                <button type="submit">Enviar Cadastro</button>
+                <button type="reset">Limpar Tudo</button>
+            </div>
+
+        </form>
+    </div>
+
+</body>
+</html>
